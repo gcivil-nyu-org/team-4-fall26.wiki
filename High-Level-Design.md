@@ -210,8 +210,6 @@ Acceptance Criteria:
 
 A user story is considered Done when:
 
-Definition of Done
-
 * Verify all acceptance criteria.
 * Implement and merge all committed tasks.
 * Pass unit and integration tests.
