@@ -210,10 +210,12 @@ Acceptance Criteria:
 
 A user story is considered Done when:
 
-* All acceptance criteria have been satisfied.
-* The functionality has been implemented.
-* The functionality has been tested.
-* No known blocking defects remain.
-* The completed work has been reviewed by the team.
-* The functionality is integrated into the current project.
-* The completed functionality can be demonstrated during the Sprint Demo.
+Definition of Done
+
+* Verify all acceptance criteria.
+* Implement and merge all committed tasks.
+* Pass unit and integration tests.
+* Resolve all blocker and critical defects.
+* Complete code review and approval.
+* Integrate changes without breaking existing functionality.
+* Run successfully in the production.
