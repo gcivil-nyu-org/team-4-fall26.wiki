@@ -102,32 +102,6 @@ The workflow is:
 8. The application retrieves the selected study space details.
 9. The details are displayed to the student.
 
-
-# Sequence diagram (Data)
-
-This diagram covers the flow our team is actively developing this sprint: pulling NYC Open Data records, normalizing them, and loading them into the serving database and search index.
-
-```mermaid
-sequenceDiagram
-    participant Source as NYC Open Data
-    participant Ingest as data/ingest.py
-    participant File as spots.json
-    participant DB as Turso DB
-    participant Search as Meilisearch Index
-
-    Source->>Ingest: Fetch raw place records (cafes, libraries)
-    Ingest->>Ingest: Normalize fields (id, name, category, address, neighborhood, borough, lat/lng)
-    Ingest->>Ingest: Validate against shared data contract
-    Ingest->>File: Write normalized spots.json snapshot
-    File->>DB: Load snapshot into Turso
-    DB->>Search: Build/update search index from Turso records
-    Search-->>DB: Index build complete
-```
-
-1. ingest.py is the only component allowed to write spots.json - this keeps the dataset reproducible and testable (test_ingest.py validates the mapping).
-2. The backend (FastAPI) never writes to spots.json directly; it only reads from Turso once data has been loaded.
-3. The search index is treated as derived data and can always be rebuilt from Turso.
-
 # Deployment diagram
 
 The deployment diagram represents the proposed deployment architecture for the StudySpot system. The architecture separates the user device, cloud-hosted application, persistent data, search functionality, and external data sources.
